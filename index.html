@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ff0033" />
+  <title>نزار تيوب</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo-dot"></span>
+      <h1>نزار تيوب</h1>
+    </div>
+    <input id="searchInput" type="search" placeholder="ابحث عن أغنية أو فنان..." />
+    <div class="upload-bar">
+      <input id="fileInput" type="file" accept="audio/mpeg,audio/*" multiple hidden />
+      <button id="uploadBtn" type="button" class="upload-btn">+ إضافة ملفات MP3 من الهاتف</button>
+    </div>
+  </header>
+
+  <main id="view-home" class="view active">
+    <section class="chips" id="chipsBar">
+      <button class="chip active" type="button" data-genre="الكل">الكل</button>
+      <button class="chip" type="button" data-genre="طربي">طربي</button>
+      <button class="chip" type="button" data-genre="هادئ">هادئ</button>
+      <button class="chip" type="button" data-genre="حماسي">حماسي</button>
+      <button class="chip" type="button" data-genre="محلي">محلي</button>
+    </section>
+
+    <section>
+      <h2 class="section-title">المقترحات لك</h2>
+      <div id="tracksList" class="tracks-list"></div>
+    </section>
+  </main>
+
+  <main id="view-playlists" class="view">
+    <h2 class="section-title">قوائم التشغيل المخصصة</h2>
+    <div class="playlist-create">
+      <input id="newPlaylistName" type="text" placeholder="اسم قائمة جديدة (مثلاً: جلسات، زامل...)" />
+      <button id="createPlaylistBtn" type="button" class="primary-btn">إنشاء</button>
+    </div>
+    <div id="playlistsChips" class="chips"></div>
+    <div id="playlistTracksList" class="tracks-list"></div>
+  </main>
+
+  <main id="view-library" class="view">
+    <h2 class="section-title">مكتبتي (المفضلة)</h2>
+    <div id="favoritesList" class="tracks-list"></div>
+  </main>
+
+  <!-- المشغل السفلي الثابت -->
+  <div id="miniPlayer" class="mini-player">
+    <img id="miniCover" src="" alt="غلاف" />
+    <div class="mini-info" id="openFullPlayer">
+      <div id="miniTitle" class="track-title">اختر أغنية</div>
+      <div id="miniArtist" class="track-artist">جاهز للتشغيل</div>
+    </div>
+    <button id="miniPlayBtn" type="button" class="icon-btn">▶</button>
+  </div>
+
+  <!-- المشغل الكامل -->
+  <section id="fullPlayer" class="full-player">
+    <div class="full-header">
+      <button id="closeFullPlayer" type="button" class="icon-btn">⌄</button>
+      <span>قيد التشغيل الآن</span>
+      <div class="header-actions">
+        <button id="addToPlaylistBtn" type="button" class="icon-btn" title="إضافة لقائمة">+</button>
+        <button id="favBtn" type="button" class="icon-btn">♡</button>
+      </div>
+    </div>
+    <img id="fullCover" class="full-cover" src="" alt="غلاف كبير" />
+    <div class="full-meta">
+      <h2 id="fullTitle">العنوان</h2>
+      <p id="fullArtist">الفنان</p>
+    </div>
+    <div class="progress-wrap">
+      <input id="seekBar" type="range" min="0" max="100" value="0" />
+      <div class="time-row">
+        <span id="currentTime">0:00</span>
+        <span id="durationTime">0:00</span>
+      </div>
+    </div>
+    <div class="controls">
+      <button id="prevBtn" type="button" class="icon-btn">⏮</button>
+      <button id="playBtn" type="button" class="play-circle">▶</button>
+      <button id="nextBtn" type="button" class="icon-btn">⏭</button>
+    </div>
+  </section>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" type="button" data-view="home">الرئيسية</button>
+    <button class="nav-btn" type="button" data-view="playlists">القوائم</button>
+    <button class="nav-btn" type="button" data-view="library">المكتبة</button>
+  </nav>
+
+  <audio id="audioEngine" preload="metadata"></audio>
+  <script src="app.js"></script>
+</body>
+</html>
